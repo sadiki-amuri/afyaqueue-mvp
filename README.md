@@ -1,15 +1,75 @@
-# AfyaQueue — Community Clinic Appointment & Queue MVP
+# React + TypeScript + Vite
 
-## Problem Statement (SDG 3 — Target 3.8: Access to Essential Health Services)
-Community clinic patients struggle to book same-day dispensary visits without waiting in long physical lines because clinics lack a simple digital slot-booking system. My MVP lets patients book available clinic time slots and lets clinic staff manage daily appointments from start to finish. I will know it helps when at least 80% of booked appointments are completed on schedule with reduced lobby wait times.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Core Workflow
-1. **Clinic Staff** creates available consultation time slots (date, time window, department, capacity).
-2. **Patient** registers/logs in, filters and browses available slots (paginated), and books a slot.
-3. **Patient** views or cancels only their own appointments.
-4. **Clinic Staff** views scheduled appointments and marks visits as `completed`.
+Currently, two official plugins are available:
 
-## Tech Stack
-- **Database:** MongoDB + Mongoose
-- **Backend:** NestJS + TypeScript + Swagger + Passport JWT
-- **Frontend:** React + TypeScript (Responsive 360px+ mobile-first UI)
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+
+```
+
+You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+
+```
