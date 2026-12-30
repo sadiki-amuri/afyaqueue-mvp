@@ -6,6 +6,10 @@ import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { SlotsModule } from './slots/slots.module';
 import { AppointmentsModule } from './appointments/appointments.module';
+import { User, UserSchema } from './schemas/user.schema';
+import { TimeSlot, TimeSlotSchema } from './schemas/time-slot.schema';
+import { Appointment, AppointmentSchema } from './schemas/appointment.schema';
+import { SeedService } from './seed.service';
 
 @Module({
   imports: [
@@ -19,11 +23,16 @@ import { AppointmentsModule } from './appointments/appointments.module';
           'mongodb://localhost:27017/afyaqueue',
       }),
     }),
+    MongooseModule.forFeature([
+      { name: User.name, schema: UserSchema },
+      { name: TimeSlot.name, schema: TimeSlotSchema },
+      { name: Appointment.name, schema: AppointmentSchema },
+    ]),
     AuthModule,
     SlotsModule,
     AppointmentsModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, SeedService],
 })
 export class AppModule {}
