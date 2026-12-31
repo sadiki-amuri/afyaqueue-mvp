@@ -1,75 +1,45 @@
-# React + TypeScript + Vite
+# AfyaQueue MVP — Community Clinic Queue & Slot Booking (SDG 3.8)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Problem & Target Metric
+Under **UN SDG 3.8 (Universal Health Coverage)**, community clinics and dispensaries often experience severe morning lobby congestion and unpredictable wait times because walk-in patients lack visibility into consultation capacity. **AfyaQueue** lets clinic staff publish time-boxed consultation slots and allows patients to book, view, and cancel visits online—targeting an **80% appointment completion rate** while preventing overbooking.
 
-Currently, two official plugins are available:
+## Live Links
+- **Frontend App (Vercel):** https://vercel.app
+- **Backend API (Render):** https://onrender.com
+- **Swagger API Docs:** https://onrender.com
+- **GitHub Repository:** https://github.com
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Demo Accounts (Seeded Automatically on Empty DB)
+- **Patient Demo:** `patient1@afyaqueue.test` / `Pass1234!`
+- **Staff Demo:** `staff@afyaqueue.test` / `Pass1234!`
 
-## React Compiler
+## Architecture & Stack
+- **Backend:** NestJS, TypeScript, Mongoose (MongoDB Atlas), JWT + Role-Based Access Control (`patient` / `staff`), Swagger OpenAPI, Jest + Supertest.
+- **Frontend:** React, TypeScript, Vite, React Router, responsive mobile-first UI (360px+).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run Locally (Under 15 Minutes)
+1. **Backend:**
+   ```bash
+   cd backend
+   cp .env.example .env
+   npm install
+   npm run seed
+   npm run start:dev
+   ```
+   API runs at `http://localhost:3000` and Swagger docs at `http://localhost:3000/api/docs`.
 
-## Expanding the ESLint configuration
+2. **Frontend:**
+   ```bash
+   cd frontend
+   cp .env.example .env
+   npm install
+   npm run dev
+   ```
+   Frontend runs at `http://localhost:5173`.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+## Run Tests
+```bash
+cd backend
+npm test
+npm run test:e2e
 ```
