@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiRequest } from "../api/client";
-import { useAuth, UserInfo } from "../context/AuthContext";
+import { useAuth, type UserInfo } from "../context/AuthContext";
 
 export function AuthPage() {
   const [isRegister, setIsRegister] = useState(false);
