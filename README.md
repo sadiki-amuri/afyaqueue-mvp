@@ -7,7 +7,7 @@ Under **UN SDG 3.8 (Universal Health Coverage)**, community clinics and dispensa
 - **Frontend App (Vercel):** https://vercel.app
 - **Backend API (Render):** https://onrender.com
 - **Swagger API Docs:** https://onrender.com
-- **GitHub Repository:** https://github.com
+- **GitHub Repository:** https://github.com/sadiki-amuri/afyaqueue-mvp
 
 ## Demo Accounts (Seeded Automatically on Empty DB)
 - **Patient Demo:** `patient1@afyaqueue.test` / `Pass1234!`
